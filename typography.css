@@ -1,0 +1,48 @@
+/* ui/core/typography.css */
+
+.fbtool,
+.fbtool * {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.fbtool {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e8fff0;
+}
+
+.fbtool__title {
+  margin: 0;
+  color: #4dff8f;
+  font-size: 32px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.fbtool__version,
+.fbtool__meta,
+.fbtool__note {
+  color: #99b3a6;
+  font-size: 11px;
+}
+
+.fbtool label,
+.fbtool__label {
+  display: block;
+  margin: 8px 0 4px;
+  color: #c7e0d2;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fbtool__log {
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fbtool__mono,
+.fbtool__log--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}

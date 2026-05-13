@@ -1,0 +1,133 @@
+/* ui/core/styles.css */
+/* Canonical UI styles for ColumnFB bookmarklet tools */
+
+:root {
+  --fbtool-z: 2147483647;
+  --fbtool-panel-bg: #0f1715;
+  --fbtool-panel-text: #e8fff0;
+  --fbtool-panel-border: #2b433a;
+  --fbtool-panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+  --fbtool-accent: #4dff8f;
+  --fbtool-accent-muted: #99b3a6;
+  --fbtool-accent-text: #052012;
+
+  --fbtool-label: #c7e0d2;
+
+  --fbtool-control-bg: #121f1b;
+  --fbtool-control-border: #2f4a40;
+  --fbtool-control-text: #e8fff0;
+
+  --fbtool-log-bg: #0b1210;
+  --fbtool-log-border: #22372f;
+
+  --fbtool-success: #9bff7d;
+  --fbtool-warning: #ffd27d;
+  --fbtool-error: #ff8f8f;
+
+  --fbtool-radius-control: 9px;
+  --fbtool-radius-log: 10px;
+  --fbtool-radius-modal: 14px;
+
+  --fbtool-space-panel: 14px;
+  --fbtool-space-control: 9px;
+  --fbtool-gap: 8px;
+  --fbtool-section: 10px;
+
+  --fbtool-width: min(420px, calc(100vw - 24px));
+  --fbtool-maxh: calc(100vh - 40px);
+
+  --fbtool-font: Inter, "Segoe UI", Arial, sans-serif;
+  --fbtool-fast: 160ms ease;
+  --fbtool-loading-opacity: 0.72;
+  --fbtool-disabled-opacity: 0.5;
+}
+
+.fbtool {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--fbtool-width);
+  max-height: var(--fbtool-maxh);
+  overflow: auto;
+  z-index: var(--fbtool-z);
+
+  background: var(--fbtool-panel-bg);
+  color: var(--fbtool-panel-text);
+  border: 1px solid var(--fbtool-panel-border);
+  border-radius: var(--fbtool-radius-modal);
+  box-shadow: var(--fbtool-panel-shadow);
+
+  padding: var(--fbtool-space-panel);
+}
+
+.fbtool,
+.fbtool * { box-sizing: border-box; }
+
+.fbtool__row { display: flex; gap: var(--fbtool-gap); }
+.fbtool__row > * { flex: 1; }
+
+.fbtool__header { position: relative; margin-bottom: var(--fbtool-section); }
+
+.fbtool__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: none;
+  background: transparent;
+  color: var(--fbtool-panel-text);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fbtool input,
+.fbtool select,
+.fbtool textarea,
+.fbtool button:not(.fbtool__close) {
+  width: 100%;
+  border-radius: var(--fbtool-radius-control);
+  border: 1px solid var(--fbtool-control-border);
+  background: var(--fbtool-control-bg);
+  color: var(--fbtool-control-text);
+  padding: var(--fbtool-space-control);
+}
+
+.fbtool button:not(.fbtool__close) {
+  cursor: pointer;
+  font-weight: 700;
+  transition: border-color var(--fbtool-fast), opacity var(--fbtool-fast);
+}
+
+.fbtool button:not(.fbtool__close):hover { border-color: var(--fbtool-accent); }
+.fbtool button:not(.fbtool__close):disabled {
+  opacity: var(--fbtool-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.fbtool__btn--primary {
+  background: var(--fbtool-accent) !important;
+  color: var(--fbtool-accent-text) !important;
+  border-color: var(--fbtool-accent) !important;
+}
+
+.fbtool__btn--loading {
+  opacity: var(--fbtool-loading-opacity) !important;
+  cursor: not-allowed !important;
+}
+
+.fbtool__log {
+  margin-top: var(--fbtool-section);
+  background: var(--fbtool-log-bg);
+  border: 1px solid var(--fbtool-log-border);
+  border-radius: var(--fbtool-radius-log);
+  padding: var(--fbtool-space-control);
+  min-height: 120px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.fbtool__success { color: var(--fbtool-success); }
+.fbtool__warning { color: var(--fbtool-warning); }
+.fbtool__error { color: var(--fbtool-error); }
